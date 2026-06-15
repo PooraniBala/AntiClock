@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "github": {
+      "$comment": "GitHub access (repos, issues, PRs, commits) for the commit-per-ticket workflow. Needs Node/npx and a fine-grained PAT. Provide GITHUB_PERSONAL_ACCESS_TOKEN later.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    }
+  }
+}
