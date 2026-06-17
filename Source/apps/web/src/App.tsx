@@ -32,6 +32,27 @@ import { SlaCompliancePage } from './features/sla/pages/SlaCompliancePage';
 import { TicketQueuePage } from './features/ticket/pages/TicketQueuePage';
 import { TicketFormPage } from './features/ticket/pages/TicketFormPage';
 import { TicketDetailPage } from './features/ticket/pages/TicketDetailPage';
+import { ContractsTablePage } from './features/contract/pages/ContractsTablePage';
+import { ContractFormPage } from './features/contract/pages/ContractFormPage';
+import { ContractDetailPage } from './features/contract/pages/ContractDetailPage';
+import { RenewalPipelinePage } from './features/contract/pages/RenewalPipelinePage';
+import { InvoiceListPage } from './features/invoice/pages/InvoiceListPage';
+import { InvoiceFormPage } from './features/invoice/pages/InvoiceFormPage';
+import { InvoiceDetailPage } from './features/invoice/pages/InvoiceDetailPage';
+import { InvoiceAgingPage } from './features/invoice/pages/InvoiceAgingPage';
+import { ProjectListPage } from './features/project/pages/ProjectListPage';
+import { ProjectFormPage } from './features/project/pages/ProjectFormPage';
+import { ProjectDetailPage } from './features/project/pages/ProjectDetailPage';
+import { EmailTemplateManagerPage } from './features/comms/pages/EmailTemplateManagerPage';
+import { CampaignListPage } from './features/campaign/pages/CampaignListPage';
+import { CampaignFormPage } from './features/campaign/pages/CampaignFormPage';
+import { CampaignDetailPage } from './features/campaign/pages/CampaignDetailPage';
+import { CampaignAnalyticsPage } from './features/campaign/pages/CampaignAnalyticsPage';
+import { AnalyticsDashboardPage } from './features/analytics/pages/AnalyticsDashboardPage';
+import { RoleDashboardPage } from './features/analytics/pages/RoleDashboardPage';
+import { CustomReportBuilderPage } from './features/analytics/pages/CustomReportBuilderPage';
+import { ReportSchedulePage } from './features/analytics/pages/ReportSchedulePage';
+import { ReportDrillDownPage } from './features/analytics/pages/ReportDrillDownPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -54,12 +75,12 @@ function App(): React.ReactElement {
             <Route path="/2fa" element={<TwoFAPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-            {/* Protected routes */}
+            {/* Protected routes — home redirects to role dashboard */}
             <Route
               path="/"
               element={
                 <ProtectedRoute>
-                  <DashboardPage />
+                  <RoleDashboardPage />
                 </ProtectedRoute>
               }
             />
@@ -109,6 +130,43 @@ function App(): React.ReactElement {
             <Route path="/kb/new" element={<ProtectedRoute><ArticleEditorPage /></ProtectedRoute>} />
             <Route path="/kb/:id" element={<ProtectedRoute><ArticleViewPage /></ProtectedRoute>} />
             <Route path="/kb/:id/edit" element={<ProtectedRoute><ArticleEditorPage /></ProtectedRoute>} />
+
+            {/* Contract routes */}
+            <Route path="/contracts" element={<ProtectedRoute><ContractsTablePage /></ProtectedRoute>} />
+            <Route path="/contracts/new" element={<ProtectedRoute><ContractFormPage /></ProtectedRoute>} />
+            <Route path="/contracts/renewals" element={<ProtectedRoute><RenewalPipelinePage /></ProtectedRoute>} />
+            <Route path="/contracts/:id" element={<ProtectedRoute><ContractDetailPage /></ProtectedRoute>} />
+            <Route path="/contracts/:id/edit" element={<ProtectedRoute><ContractFormPage /></ProtectedRoute>} />
+
+            {/* Project routes */}
+            <Route path="/projects" element={<ProtectedRoute><ProjectListPage /></ProtectedRoute>} />
+            <Route path="/projects/new" element={<ProtectedRoute><ProjectFormPage /></ProtectedRoute>} />
+            <Route path="/projects/:id" element={<ProtectedRoute><ProjectDetailPage /></ProtectedRoute>} />
+            <Route path="/projects/:id/edit" element={<ProtectedRoute><ProjectFormPage /></ProtectedRoute>} />
+
+            {/* Invoice routes */}
+            <Route path="/invoices" element={<ProtectedRoute><InvoiceListPage /></ProtectedRoute>} />
+            <Route path="/invoices/new" element={<ProtectedRoute><InvoiceFormPage /></ProtectedRoute>} />
+            <Route path="/invoices/reports" element={<ProtectedRoute><InvoiceAgingPage /></ProtectedRoute>} />
+            <Route path="/invoices/:id" element={<ProtectedRoute><InvoiceDetailPage /></ProtectedRoute>} />
+            <Route path="/invoices/:id/edit" element={<ProtectedRoute><InvoiceFormPage /></ProtectedRoute>} />
+
+            {/* Analytics routes */}
+            <Route path="/analytics" element={<ProtectedRoute><AnalyticsDashboardPage /></ProtectedRoute>} />
+            <Route path="/analytics/home" element={<ProtectedRoute><RoleDashboardPage /></ProtectedRoute>} />
+            <Route path="/analytics/builder" element={<ProtectedRoute><CustomReportBuilderPage /></ProtectedRoute>} />
+            <Route path="/analytics/schedules" element={<ProtectedRoute><ReportSchedulePage /></ProtectedRoute>} />
+            <Route path="/analytics/reports/:reportName" element={<ProtectedRoute><ReportDrillDownPage /></ProtectedRoute>} />
+
+            {/* Campaign routes */}
+            <Route path="/campaigns" element={<ProtectedRoute><CampaignListPage /></ProtectedRoute>} />
+            <Route path="/campaigns/new" element={<ProtectedRoute><CampaignFormPage /></ProtectedRoute>} />
+            <Route path="/campaigns/:id" element={<ProtectedRoute><CampaignDetailPage /></ProtectedRoute>} />
+            <Route path="/campaigns/:id/edit" element={<ProtectedRoute><CampaignFormPage /></ProtectedRoute>} />
+            <Route path="/campaigns/:id/analytics" element={<ProtectedRoute><CampaignAnalyticsPage /></ProtectedRoute>} />
+
+            {/* Communications routes */}
+            <Route path="/comms/email-templates" element={<ProtectedRoute><EmailTemplateManagerPage /></ProtectedRoute>} />
 
             {/* 404 */}
             <Route

@@ -32,6 +32,12 @@ from app.modules.kb.router import router as kb_router
 from app.modules.ticket.router import router as ticket_router
 from app.modules.sla.router import router as sla_router
 from app.modules.integration.router import router as integration_router
+from app.modules.project.router import router as project_router
+from app.modules.contract.router import router as contract_router
+from app.modules.invoice.router import router as invoice_router
+from app.modules.analytics.router import router as analytics_router
+from app.modules.campaign.router import router as campaign_router
+from app.modules.comms.router import router as comms_router
 
 
 @asynccontextmanager
@@ -84,6 +90,12 @@ def create_app() -> FastAPI:
     app.include_router(ticket_router)
     app.include_router(sla_router)
     app.include_router(integration_router)
+    app.include_router(project_router)
+    app.include_router(contract_router)
+    app.include_router(invoice_router)
+    app.include_router(analytics_router)
+    app.include_router(campaign_router)
+    app.include_router(comms_router)
 
     return app
 
